@@ -1,0 +1,7 @@
+code,name,kind,block,lat,lon,hfr_id,beds_total,icu_total,ed_capacity,location_accuracy,source,verify
+MYH-INDORE,Maharaja Yeshwantrao Hospital (MY Hospital),Medical college hospital,Indore,22.7152,75.8838,,,,,approximate (AB Road campus),https://en.wikipedia.org/wiki/Maharaja_Yeshwantrao_Hospital,"Bed count differs between sources (about 1,150-1,300): facility to report its own total"
+SSH-INDORE,Super Speciality Hospital Indore,Super speciality hospital,Indore,22.7137,75.8866,,,,,approximate (MGM Medical College campus),https://en.wikipedia.org/wiki/Maharaja_Yeshwantrao_Hospital,One secondary source only: confirm with the CMHO office
+CH-MHOW,Civil Hospital Mhow,Civil hospital,Mhow,22.5530,75.7613,,,,,approximate (town centre),https://www.drlogy.com/ayushman-bharat/hospitals/madhya-pradesh/indore/public,Listed as a public PM-JAY hospital
+CHC-SANWER,Community Health Centre Sanwer,Community health centre,Sanwer,22.9746,75.8273,,,,,approximate (town centre),https://www.drlogy.com/ayushman-bharat/hospitals/madhya-pradesh/indore/public,Listed as a public PM-JAY hospital
+CHC-DEPALPUR,Community Health Centre Depalpur,Community health centre,Depalpur,22.8511,75.5426,,,,,approximate (Betma Road opposite SDM office),https://irationcard.com/indore-districts-government/,Address from a directory site
+CHC-MANPUR,Community Health Centre Manpur,Community health centre,Mhow,22.4337,75.6230,,,,,approximate (town centre),https://www.drlogy.com/ayushman-bharat/hospitals/madhya-pradesh/indore/public,Listed as a public PM-JAY hospital

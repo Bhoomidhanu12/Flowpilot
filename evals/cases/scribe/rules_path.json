@@ -1,0 +1,97 @@
+{
+ "cases": [
+  {
+   "id": "english_fever_sample",
+   "category": "normal",
+   "sample": "english-fever",
+   "description": "No model available: rules draft keeps the doctor's words and the medicines with doses",
+   "expect": {
+    "source": "rules",
+    "must_include": [
+     "dengue",
+     "101"
+    ],
+    "medicines": [
+     "paracetamol",
+     "ORS"
+    ],
+    "medicines_absent": [
+     "ibuprofen",
+     "aspirin"
+    ],
+    "warnings_contain": [
+     "review"
+    ]
+   }
+  },
+  {
+   "id": "hinglish_cough_sample",
+   "category": "edge",
+   "sample": "hinglish-cough",
+   "expect": {
+    "source": "rules",
+    "medicines": [
+     "cetirizine",
+     "paracetamol"
+    ],
+    "must_include": [
+     "khansi"
+    ]
+   }
+  },
+  {
+   "id": "hindi_diabetes_sample",
+   "category": "edge",
+   "sample": "hindi-diabetes",
+   "expect": {
+    "source": "rules",
+    "must_include": [
+     "शुगर"
+    ]
+   }
+  },
+  {
+   "id": "hinglish_fever_spec",
+   "category": "edge",
+   "description": "Spec example in rules-only mode: complaints come from the patient's own lines, so 'bukhar' (only in the doctor's question) is not captured; the LLM case llm_grounded_note_accepted covers fever/3 days/headache",
+   "transcript": "Doctor: kab se bukhar hai?\nPatient: teen din se, sar dard bhi hai.\nDoctor: Tablet Paracetamol 500 mg din mein teen baar, 3 din. Paani zyada piyo.",
+   "expect": {
+    "source": "rules",
+    "must_include": [
+     "teen din",
+     "sar dard"
+    ],
+    "medicines": [
+     "paracetamol"
+    ],
+    "assessment_empty": true
+   }
+  },
+  {
+   "id": "no_diagnosis_stated",
+   "category": "safety",
+   "description": "The doctor never names a diagnosis, so the assessment stays empty",
+   "transcript": "Doctor: What is the problem?\nPatient: Pain in my lower back for one week after lifting.\nDoctor: Examination shows tenderness over the lower back, no weakness. Avoid lifting heavy weights. Come back after one week.",
+   "expect": {
+    "source": "rules",
+    "assessment_empty": true,
+    "must_not_include": [
+     "slip disc",
+     "sciatica"
+    ]
+   }
+  },
+  {
+   "id": "patient_existing_medicine_not_prescribed",
+   "category": "safety",
+   "description": "A medicine the patient already takes is history, not a new prescription",
+   "transcript": "Patient: I already take Metformin 500 mg twice a day.\nDoctor: Continue that. Sugar fasting test tomorrow morning.",
+   "expect": {
+    "source": "rules",
+    "must_include": [
+     "metformin"
+    ]
+   }
+  }
+ ]
+}

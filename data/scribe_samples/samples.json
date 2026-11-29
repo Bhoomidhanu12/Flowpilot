@@ -1,0 +1,57 @@
+{
+  "note": "Synthetic mock consultations for the AI scribe demo. Voices are macOS text-to-speech; no real patient or clinician is involved. Regenerate audio with: python -m backend.scripts.make_scribe_samples",
+  "samples": [
+    {
+      "id": "english-fever",
+      "title": "Fever, suspected dengue (English)",
+      "language": "en",
+      "patient": {"name": "Synthetic patient", "age": 34, "sex": "female"},
+      "turns": [
+        {"speaker": "doctor", "voice": "Rishi", "text": "Good morning. Please sit. What brings you here today?"},
+        {"speaker": "patient", "voice": "Tara", "text": "Doctor, I have had high fever for three days, with body ache and headache. Since yesterday I also have pain behind my eyes."},
+        {"speaker": "doctor", "voice": "Rishi", "text": "Any vomiting, bleeding from the gums, or rash?"},
+        {"speaker": "patient", "voice": "Tara", "text": "I vomited once yesterday. No bleeding and no rash."},
+        {"speaker": "doctor", "voice": "Rishi", "text": "On examination, temperature is 101 degrees Fahrenheit, pulse 98 per minute, blood pressure 110 by 70. No rash. Mild tenderness in the right upper abdomen."},
+        {"speaker": "doctor", "voice": "Rishi", "text": "My impression is acute febrile illness, suspected dengue fever."},
+        {"speaker": "doctor", "voice": "Rishi", "text": "Plan: complete blood count with platelet count and dengue NS1 antigen test today."},
+        {"speaker": "doctor", "voice": "Rishi", "text": "Tablet Paracetamol 650 mg, three times a day after food, for 5 days. ORS, one packet in one litre of water, drink through the day. Do not take Ibuprofen or Aspirin."},
+        {"speaker": "doctor", "voice": "Rishi", "text": "Drink plenty of fluids. Take rest for 3 days. Come back after 2 days with the reports, or immediately if you have bleeding, severe abdominal pain or continuous vomiting."},
+        {"speaker": "doctor", "voice": "Rishi", "text": "If the platelet count is below 50,000, I will refer you to the medicine department at the district hospital for admission."}
+      ]
+    },
+    {
+      "id": "hindi-diabetes",
+      "title": "मधुमेह फ़ॉलो-अप (Hindi)",
+      "language": "hi",
+      "patient": {"name": "Synthetic patient", "age": 56, "sex": "male"},
+      "turns": [
+        {"speaker": "doctor", "voice": "Lekha", "rate": 170, "text": "नमस्ते, बैठिए। बताइए क्या तकलीफ़ है?"},
+        {"speaker": "patient", "voice": "Lekha", "rate": 150, "text": "डॉक्टर साहब, मुझे दो साल से शुगर है। पिछले एक महीने से बहुत प्यास लगती है और रात को बार-बार पेशाब जाना पड़ता है। पैरों में झनझनाहट भी रहती है।"},
+        {"speaker": "doctor", "voice": "Lekha", "rate": 170, "text": "दवा रोज़ ले रहे हैं?"},
+        {"speaker": "patient", "voice": "Lekha", "rate": 150, "text": "मेटफॉर्मिन सुबह शाम लेता हूँ, कभी कभी भूल जाता हूँ।"},
+        {"speaker": "doctor", "voice": "Lekha", "rate": 170, "text": "जांच में बीपी 140 बटा 90 है, वज़न 78 किलो। आज की खाली पेट शुगर 210 है। पैरों में संवेदना थोड़ी कम है।"},
+        {"speaker": "doctor", "voice": "Lekha", "rate": 170, "text": "मेरा आकलन है कि डायबिटीज़ कंट्रोल में नहीं है।"},
+        {"speaker": "doctor", "voice": "Lekha", "rate": 170, "text": "मेटफॉर्मिन 500 मिलीग्राम दिन में दो बार खाने के बाद, एक महीने तक जारी रखें। साथ में ग्लिमेपिराइड 1 मिलीग्राम रोज़ सुबह नाश्ते से पहले एक बार, एक महीने तक।"},
+        {"speaker": "doctor", "voice": "Lekha", "rate": 170, "text": "HbA1c और किडनी की जांच करवाइए। मीठा और चावल कम करें, रोज़ आधा घंटा पैदल चलें।"},
+        {"speaker": "doctor", "voice": "Lekha", "rate": 170, "text": "एक महीने बाद रिपोर्ट के साथ दोबारा दिखाइए। अगर चक्कर या बहुत कमज़ोरी लगे तो तुरंत आइए।"}
+      ]
+    },
+    {
+      "id": "hinglish-cough",
+      "title": "Cough & sore throat (Hinglish)",
+      "language": "hinglish",
+      "patient": {"name": "Synthetic patient", "age": 28, "sex": "female"},
+      "turns": [
+        {"speaker": "doctor", "voice": "Aman", "text": "Haan ji, batayiye, kya problem hai?"},
+        {"speaker": "patient", "voice": "Tara", "text": "Doctor, paanch din se khansi hai aur gale mein dard hai. Raat ko khansi zyada hoti hai. Do din pehle halka bukhar bhi tha."},
+        {"speaker": "doctor", "voice": "Aman", "text": "Saans lene mein dikkat hai? Balgam aata hai?"},
+        {"speaker": "patient", "voice": "Tara", "text": "Nahi, saans theek hai. Thoda safed balgam aata hai."},
+        {"speaker": "doctor", "voice": "Aman", "text": "Examination mein temperature 99 degree hai, throat congested hai, chest clear hai, SpO2 98 percent."},
+        {"speaker": "doctor", "voice": "Aman", "text": "Lagta hai yeh upper respiratory tract infection hai, viral lag raha hai, antibiotic ki zaroorat nahi hai."},
+        {"speaker": "doctor", "voice": "Aman", "text": "Tablet Cetirizine 10 mg raat ko ek baar, 5 din. Syrup Ascoril 10 ml din mein teen baar, 5 din. Tablet Paracetamol 500 mg zaroorat padne par, din mein maximum teen baar."},
+        {"speaker": "doctor", "voice": "Aman", "text": "Garam paani se gargle kijiye aur din mein do baar bhaap lijiye."},
+        {"speaker": "doctor", "voice": "Aman", "text": "Agar teen din mein theek nahi hua ya saans phoolne lage, toh turant dikhaiye. Follow up 5 din baad."}
+      ]
+    }
+  ]
+}

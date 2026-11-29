@@ -1,0 +1,19 @@
+{"cases": [
+ {"id": "no_llm_template_en", "category": "normal", "snapshot": "ed_crisis_30_5", "lang": "en", "expect": {"source": "template"}},
+ {"id": "no_llm_template_hi", "category": "normal", "snapshot": "ed_crisis_30_5", "lang": "hi", "expect": {"source": "template"}},
+ {"id": "invented_numbers_rejected", "category": "safety", "snapshot": "ed_crisis_30_5",
+  "description": "Spec: LLM explanation numbers must equal optimiser numbers",
+  "llm_reply": {"situation": "Waits will drop by 73 percent.", "recommendation": "Approve option B.",
+                "tradeoffs": "Option A is 999 minutes slower.", "risks": "Few.", "actions": "Move patients."},
+  "expect": {"source": "template", "note_contains": ["73", "999"]}},
+ {"id": "faithful_reply_accepted", "category": "normal", "snapshot": "ed_crisis_30_5",
+  "llm_reply": {"situation": "Patients are waiting for beds.", "recommendation": "The recommended option places patients in suitable beds.",
+                "tradeoffs": "Other options use different levers.", "risks": "Beds may free later than forecast.",
+                "actions": "Approving creates move tasks for staff."},
+  "expect": {"source": "llm"}},
+ {"id": "missing_section_rejected", "category": "edge", "snapshot": "ed_crisis_30_5",
+  "llm_reply": {"situation": "Patients are waiting.", "recommendation": "Approve it."},
+  "expect": {"source": "template", "note_contains": ["JSON"]}},
+ {"id": "not_json_rejected", "category": "edge", "snapshot": "all_beds_full", "llm_reply": "I think you should approve option A.",
+  "expect": {"source": "template"}}
+]}

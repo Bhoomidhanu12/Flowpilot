@@ -1,0 +1,7 @@
+{"cases": [
+ {"id": "nurse_cannot_manage_facilities", "category": "safety", "action": "facility.manage", "role": "nurse", "expect": {"granted": false}},
+ {"id": "cmho_manages_facilities", "category": "normal", "action": "facility.manage", "role": "cmho", "expect": {"granted": true}},
+ {"id": "cmho_cannot_create_api_keys", "category": "safety", "description": "API keys for outside systems are the administrator's",
+  "action": "integration.manage", "role": "cmho", "expect": {"granted": false}},
+ {"id": "admin_manages_integrations", "category": "normal", "action": "integration.manage", "role": "admin", "expect": {"granted": true}}
+]}

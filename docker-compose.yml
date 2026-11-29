@@ -1,0 +1,25 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: sqlite:////app/data/flowpilot.db
+    ports:
+      - "8000:8000"
+    volumes:
+      - flowpilot-data:/app/data
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    depends_on:
+      - api
+    ports:
+      - "3000:3000"
+    # The browser finds the API on port 8000 of the host it loaded the app from (works on the LAN too).
+
+volumes:
+  flowpilot-data:

@@ -1,0 +1,14 @@
+{"cases": [
+ {"id": "template_without_llm", "category": "normal", "expect": {"source": "template", "en_contains": ["Census", "OPD", "ED"]}},
+ {"id": "invented_numbers_rejected", "category": "safety",
+  "llm_reply": {"en": ["Occupancy 99.9%.", "OPD 123456 visits.", "ED fine.", "Discharges fine.", "No issues."],
+                "hi": ["भराव 99.9%।", "OPD 123456।", "ED ठीक।", "डिस्चार्ज ठीक।", "कोई समस्या नहीं।"]},
+  "expect": {"source": "template", "note_contains": ["123456"]}},
+ {"id": "wrong_bullet_count_rejected", "category": "edge",
+  "llm_reply": {"en": ["Only one bullet."], "hi": ["एक"]}, "expect": {"source": "template", "note_contains": ["shape"]}},
+ {"id": "not_json_rejected", "category": "edge", "llm_reply": "Everything looks fine today.", "expect": {"source": "template"}},
+ {"id": "faithful_summary_accepted", "category": "normal",
+  "llm_reply": {"en": ["Census reported.", "OPD reported.", "ED reported.", "Discharges reported.", "Surveillance reported."],
+                "hi": ["भर्ती की जानकारी।", "OPD की जानकारी।", "ED की जानकारी।", "डिस्चार्ज की जानकारी।", "निगरानी की जानकारी।"]},
+  "expect": {"source": "llm"}}
+]}

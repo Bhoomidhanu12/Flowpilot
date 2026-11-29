@@ -1,0 +1,7 @@
+{"cases": [
+ {"id": "nurse_cannot_manage_users", "category": "safety", "action": "user.manage", "role": "nurse", "expect": {"granted": false}},
+ {"id": "ms_cannot_manage_users", "category": "safety", "description": "Account management is the administrator's job only",
+  "action": "user.manage", "role": "medical_superintendent", "expect": {"granted": false}},
+ {"id": "admin_manages_users", "category": "normal", "action": "user.manage", "role": "admin", "expect": {"granted": true}},
+ {"id": "doctor_cannot_rename_hospital", "category": "safety", "action": "hospital.configure", "role": "doctor", "expect": {"granted": false}}
+]}

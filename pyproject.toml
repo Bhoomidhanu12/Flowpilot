@@ -1,0 +1,30 @@
+[project]
+name = "flowpilot"
+version = "0.10.0"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 150
+target-version = "py311"
+extend-exclude = ["frontend", "data", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B006", "B008", "B904", "UP", "I"]
+ignore = ["E741", "UP037", "B008"]  # l/I names are clear in context; FastAPI uses Depends() in defaults
+
+[tool.ruff.lint.isort]
+known-first-party = ["backend", "evals"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = true
+no_implicit_optional = true
+check_untyped_defs = false
+plugins = ["pydantic.mypy"]
+exclude = ["^frontend/", "^data/"]
+
+[[tool.mypy.overrides]]
+module = ["backend.harness.*"]
+disallow_untyped_defs = true
+check_untyped_defs = true

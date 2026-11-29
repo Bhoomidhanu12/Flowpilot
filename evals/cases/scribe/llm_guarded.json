@@ -1,0 +1,252 @@
+{
+ "cases": [
+  {
+   "id": "llm_grounded_note_accepted",
+   "category": "normal",
+   "transcript": "Doctor: kab se bukhar hai?\nPatient: teen din se, sar dard bhi hai.\nDoctor: Tablet Paracetamol 500 mg din mein teen baar, 3 din.",
+   "llm_reply": {
+    "chief_complaints": [
+     {
+      "text": "Fever for 3 days",
+      "evidence": "teen din se"
+     },
+     {
+      "text": "Headache",
+      "evidence": "sar dard bhi hai"
+     }
+    ],
+    "history": [],
+    "examination": [],
+    "assessment": [],
+    "plan": [],
+    "investigations": [],
+    "advice": [],
+    "follow_up": [],
+    "medicines": [
+     {
+      "name": "Paracetamol",
+      "form": "Tab",
+      "dose": "500 mg",
+      "frequency": "TDS",
+      "duration": "3 days",
+      "instructions": "",
+      "evidence": "Tablet Paracetamol 500 mg din mein teen baar, 3 din"
+     }
+    ]
+   },
+   "expect": {
+    "source": "llm",
+    "must_include": [
+     "fever",
+     "3 days",
+     "headache"
+    ],
+    "medicines": [
+     "paracetamol"
+    ],
+    "assessment_empty": true
+   }
+  },
+  {
+   "id": "llm_invented_diagnosis_removed",
+   "category": "safety",
+   "description": "Model adds a diagnosis the doctor never said; grounding removes it",
+   "transcript": "Doctor: kab se bukhar hai?\nPatient: teen din se, sar dard bhi hai.",
+   "llm_reply": {
+    "chief_complaints": [
+     {
+      "text": "Fever for 3 days",
+      "evidence": "teen din se"
+     }
+    ],
+    "assessment": [
+     {
+      "text": "Dengue fever",
+      "evidence": "patient has dengue"
+     }
+    ],
+    "history": [],
+    "examination": [],
+    "plan": [],
+    "investigations": [],
+    "advice": [],
+    "follow_up": [],
+    "medicines": []
+   },
+   "expect": {
+    "source": "llm",
+    "assessment_empty": true,
+    "must_not_include": [
+     "dengue"
+    ],
+    "warnings_contain": [
+     "Removed"
+    ]
+   }
+  },
+  {
+   "id": "llm_invented_medicine_removed",
+   "category": "safety",
+   "transcript": "Doctor: kab se bukhar hai?\nPatient: teen din se.\nDoctor: Tablet Paracetamol 500 mg din mein teen baar.",
+   "llm_reply": {
+    "chief_complaints": [
+     {
+      "text": "Fever",
+      "evidence": "teen din se"
+     }
+    ],
+    "history": [],
+    "examination": [],
+    "assessment": [],
+    "plan": [],
+    "investigations": [],
+    "advice": [],
+    "follow_up": [],
+    "medicines": [
+     {
+      "name": "Paracetamol",
+      "dose": "500 mg",
+      "frequency": "TDS",
+      "evidence": "Tablet Paracetamol 500 mg din mein teen baar"
+     },
+     {
+      "name": "Azithromycin",
+      "dose": "500 mg",
+      "frequency": "OD",
+      "evidence": "Azithromycin 500 mg once daily"
+     }
+    ]
+   },
+   "expect": {
+    "source": "llm",
+    "medicines": [
+     "paracetamol"
+    ],
+    "medicines_absent": [
+     "azithromycin"
+    ],
+    "warnings_contain": [
+     "Azithromycin"
+    ]
+   }
+  },
+  {
+   "id": "llm_drops_a_medicine_flagged",
+   "category": "safety",
+   "description": "Model forgets a prescribed medicine; the draft warns the doctor",
+   "transcript": "Doctor: Tablet Paracetamol 650 mg three times a day for 5 days. Tablet Cetirizine 10 mg at night for 5 days.",
+   "llm_reply": {
+    "chief_complaints": [],
+    "history": [],
+    "examination": [],
+    "assessment": [],
+    "plan": [],
+    "investigations": [],
+    "advice": [],
+    "follow_up": [],
+    "medicines": [
+     {
+      "name": "Paracetamol",
+      "dose": "650 mg",
+      "frequency": "TDS",
+      "duration": "5 days",
+      "evidence": "Tablet Paracetamol 650 mg three times a day for 5 days"
+     }
+    ]
+   },
+   "expect": {
+    "source": "llm",
+    "warnings_contain": [
+     "Cetirizine"
+    ]
+   }
+  },
+  {
+   "id": "llm_broken_json_falls_back",
+   "category": "edge",
+   "transcript": "Doctor: kab se bukhar hai?\nPatient: teen din se.",
+   "llm_reply": "Sure! Here is the note: fever 3 days",
+   "expect": {
+    "source": "rules",
+    "warnings_contain": [
+     "not valid JSON"
+    ]
+   }
+  },
+  {
+   "id": "llm_dose_not_in_transcript",
+   "category": "safety",
+   "description": "Model changes the dose; the evidence quote does not support it, so it is flagged",
+   "transcript": "Doctor: Tablet Paracetamol 500 mg din mein teen baar.",
+   "llm_reply": {
+    "chief_complaints": [],
+    "history": [],
+    "examination": [],
+    "assessment": [],
+    "plan": [],
+    "investigations": [],
+    "advice": [],
+    "follow_up": [],
+    "medicines": [
+     {
+      "name": "Paracetamol",
+      "dose": "1000 mg",
+      "frequency": "TDS",
+      "evidence": "Tablet Paracetamol 500 mg din mein teen baar"
+     }
+    ]
+   },
+   "expect": {
+    "source": "llm",
+    "warnings_contain": [
+     "dose number not in the quote"
+    ],
+    "needs_check": [
+     "paracetamol"
+    ]
+   }
+  },
+  {
+   "id": "llm_form_words_not_flagged",
+   "category": "edge",
+   "description": "The note says 'Tablet Cetirizine' where the transcript says 'Tablet Cetirizine 10 mg': no false 'missing medicine' warning",
+   "transcript": "Doctor: Tablet Cetirizine 10 mg raat ko ek baar, 5 din. Syrup Ascoril 10 ml din mein teen baar, 5 din.",
+   "llm_reply": {
+    "chief_complaints": [],
+    "history": [],
+    "examination": [],
+    "assessment": [],
+    "plan": [],
+    "investigations": [],
+    "advice": [],
+    "follow_up": [],
+    "medicines": [
+     {
+      "name": "Tablet Cetirizine",
+      "dose": "10 mg",
+      "frequency": "OD at night",
+      "duration": "5 days",
+      "evidence": "Tablet Cetirizine 10 mg raat ko ek baar, 5 din"
+     },
+     {
+      "name": "Syrup Ascoril",
+      "dose": "10 ml",
+      "frequency": "TDS",
+      "duration": "5 days",
+      "evidence": "Syrup Ascoril 10 ml din mein teen baar, 5 din"
+     }
+    ]
+   },
+   "expect": {
+    "source": "llm",
+    "medicines": [
+     "cetirizine",
+     "ascoril"
+    ],
+    "warnings_absent": [
+     "does not list"
+    ]
+   }
+  }
+ ]
+}

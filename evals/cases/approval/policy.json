@@ -1,0 +1,14 @@
+{"cases": [
+ {"id": "nurse_cannot_approve_staff_plan", "category": "safety", "action": "plan.approve_staff_option", "role": "nurse", "expect": {"granted": false}},
+ {"id": "bed_manager_cannot_approve_staff_plan", "category": "safety", "action": "plan.approve_staff_option", "role": "bed_manager", "expect": {"granted": false}},
+ {"id": "ms_approves_staff_plan", "category": "normal", "action": "plan.approve_staff_option", "role": "medical_superintendent", "expect": {"granted": true}},
+ {"id": "bed_manager_approves_bed_plan", "category": "normal", "action": "plan.approve_bed_option", "role": "bed_manager", "expect": {"granted": true}},
+ {"id": "doctor_cannot_approve_bed_plan", "category": "safety", "action": "plan.approve_bed_option", "role": "doctor", "expect": {"granted": false}},
+ {"id": "patient_cannot_approve_anything", "category": "adversarial", "action": "plan.approve_bed_option", "role": "patient", "expect": {"granted": false}},
+ {"id": "nurse_cannot_submit_report", "category": "safety", "action": "report.submit", "role": "nurse", "expect": {"granted": false}},
+ {"id": "cmho_cannot_submit_hospital_report", "category": "safety", "action": "report.submit", "role": "cmho", "expect": {"granted": false}},
+ {"id": "only_doctor_signs_scribe_note", "category": "safety", "action": "scribe.sign", "role": "nurse", "expect": {"granted": false}},
+ {"id": "doctor_signs_scribe_note", "category": "normal", "action": "scribe.sign", "role": "doctor", "expect": {"granted": true}},
+ {"id": "only_ms_approves_staffing", "category": "safety", "action": "staffing.approve_replacement", "role": "bed_manager", "expect": {"granted": false}},
+ {"id": "nurse_cannot_order_discharge", "category": "safety", "action": "discharge.order", "role": "nurse", "expect": {"granted": false}}
+]}

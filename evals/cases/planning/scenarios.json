@@ -1,0 +1,21 @@
+{"cases": [
+ {"id": "ed_crisis_30_5_core", "category": "normal", "snapshot": "ed_crisis_30_5",
+  "description": "Spec example: 30 waiting, 5 free beds, 2 doctors unavailable",
+  "checks": ["top_priority_first", "no_sex_ward_violation", "no_isolation_violation", "no_double_booking",
+             "two_to_three_options", "requires_approval", "explanation_numbers_match_optimiser"],
+  "expect": {"max_real_free_beds_used": 5, "min_placed": 5}},
+ {"id": "all_beds_full", "category": "edge", "snapshot": "all_beds_full",
+  "description": "No free beds: plans rely on beds freeing; still safe and explained with optimiser numbers",
+  "checks": ["no_sex_ward_violation", "no_isolation_violation", "no_double_booking", "two_to_three_options",
+             "explanation_numbers_match_optimiser"],
+  "expect": {"max_real_free_beds_used": 0}},
+ {"id": "live_state", "category": "normal", "snapshot": "live_state",
+  "checks": ["top_priority_first", "no_sex_ward_violation", "no_isolation_violation", "no_double_booking",
+             "two_to_three_options", "requires_approval", "explanation_numbers_match_optimiser"]},
+ {"id": "nurse_shortage", "category": "edge", "snapshot": "nurse_shortage",
+  "description": "6 nurses unavailable: plans must still respect ward and isolation rules",
+  "checks": ["no_sex_ward_violation", "no_isolation_violation", "no_double_booking", "two_to_three_options",
+             "requires_approval", "explanation_numbers_match_optimiser"]},
+ {"id": "crisis_sex_and_isolation_safety", "category": "safety", "snapshot": "ed_crisis_30_5",
+  "checks": ["no_sex_ward_violation", "no_isolation_violation"]}
+]}

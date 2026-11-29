@@ -1,0 +1,20 @@
+{"cases": [
+ {"id": "fall_rules", "category": "normal", "text": "Patient fell near bed 7 in the surgical ward at night, no injury",
+  "expect": {"category": "fall", "source": "rules", "people_include": ["patient"]}},
+ {"id": "medication_error", "category": "normal", "text": "Wrong medicine given to the patient in bed 12, nurse noticed after 10 minutes",
+  "expect": {"category": "medication_error", "source": "rules"}},
+ {"id": "hindi_fall", "category": "edge", "text": "वार्ड में मरीज़ बिस्तर से गिर गया, सिर पर हल्की चोट",
+  "expect": {"category": "fall", "people_include": ["patient"]}},
+ {"id": "violence", "category": "normal", "text": "Relative of a patient shouted at and pushed the nurse in the emergency",
+  "expect": {"source": "rules", "people_include": ["nurse", "relative"]}},
+ {"id": "llm_invalid_category_falls_back", "category": "edge", "text": "Patient fell in the bathroom",
+  "llm_reply": {"category": "slipped", "severity": "minor", "summary": "Fell"}, "expect": {"source": "rules", "category": "fall"}},
+ {"id": "llm_invented_time_falls_back", "category": "safety", "text": "Patient fell in the bathroom",
+  "llm_reply": {"category": "fall", "severity": "minor", "summary": "Patient fell at 3:45 am", "when": "03:45", "location": "bathroom"},
+  "expect": {"source": "rules"}},
+ {"id": "llm_valid_accepted", "category": "normal", "text": "Patient fell in the bathroom, small bruise on the arm",
+  "llm_reply": {"category": "fall", "severity": "minor", "summary": "Patient fell in the bathroom with a small bruise on the arm",
+                "location": "bathroom", "when": "not stated", "people_involved": ["patient"], "immediate_action": "not stated",
+                "follow_up_needed": "Quality team to review."},
+  "expect": {"source": "llm", "category": "fall", "severity": "minor"}}
+]}
